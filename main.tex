@@ -1,0 +1,247 @@
+\documentclass[a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[svgnames]{xcolor}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage[top=20mm, left=20mm, right=20mm, bottom=20mm]{geometry}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage{lmodern}
+
+\usepackage{amsmath} % package to work with mathematical numbers and expressions
+\usepackage{booktabs} %package to work with table
+
+\begin{document}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.7em}
+% Fill the essential information of the lab here %%%
+    \begin{minipage}{\textwidth}
+        \centering
+        \textsc{\Large \color{DarkRed} [CECS 1040] Introduction to Data Literacy Report}\\[0.1cm] %\\ is to start a new line
+        \vspace{2em}
+        \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+        \textbf{Members} & \textbf{Instructors and Teaching Assistants} \\
+                Member 1: Tran Khanh Thanh - V202502198 & Dr. Nguyen Phuoc Quy Duy\\
+                Member 2: Dang Xuan Duy - V202502647 & Dr. Ly Quang Viet\\
+                Member 3: Nguyen Khanh Phuong - V202502750 & Teaching Assistant Vo Dinh Quang Nhat \\
+                Member 4: Nguyen Van Duc Duong - V202502263 & Teaching Assistant Nguyen Ngoc Tram \\
+                Member 5: Nguyen Van Duc Duong - V202502263 & Teaching Assistant Le Nu Uyen Phuong \\
+        \end{tabularx}
+    \end{minipage}
+
+% You need not to change here %%%%
+\newcommand{\courses}{Physics 1010. Classical Mechanics and Heat}
+\newcommand{\semester}{Spring 2026}
+
+%%%% Start your business from here! %%%
+
+
+\section{Introduction}
+\textbf{What to do:} Write the context, problem, objectives, and research questions.
+
+\textbf{Evidence/Output to insert:}
+\begin{itemize}
+    \item Short background paragraph.
+    \item Clear research gap or problem statement.
+    \item Bullet-point objectives and research questions.
+\end{itemize}
+
+\section{Conceptual Framework and Variables}
+\textbf{What to do:} Define the dependent variable, independent inputs, and hypotheses.
+
+\textbf{Evidence/Output to insert:}
+\begin{itemize}
+    \item Variable map showing the relationship between inputs and outcome.
+    \item Hypothesis table.
+    \item Regression model equation.
+\end{itemize}
+
+\section{Methodology}
+
+\subsection{Research Design}
+This study uses a quantitative, cross-sectional survey design. A structured questionnaire was distributed to VinUniversity students to collect data on demographics, library usage behavior, ten library-experience factors, and overall satisfaction. Each library-experience factor and the dependent variable were measured using seven-point Likert-scale items ranging from 1 (Strongly Disagree) to 7 (Strongly Agree).
+
+\subsection{Questionnaire Structure}
+The questionnaire consists of three parts. Part A records demographic information including gender, college or institute, year of study, GPA range, and living situation. Part B collects library usage behavior such as frequency of visits, duration per visit, preferred visiting time, main purpose of library use, and preferred library area. Part C contains the ten independent variable items and the overall satisfaction item, all measured on seven-point Likert scales.
+
+\subsection{Sampling and Data Collection}
+Convenience sampling was used to collect responses from VinUniversity students. While convenience sampling is suitable for an exploratory classroom project, it limits the generalizability of findings to the broader student population. The analyzed dataset contains 213 synthetic records generated from the structure and distributions of an original survey to demonstrate the analytical workflow. These synthetic values preserve plausible survey ranges but are not observed responses from real students. A final empirical submission should rerun the same analysis on the actual cleaned Google Forms export.
+
+\subsection{Variable Coding}
+All Likert-scale responses were converted to integer values from 1 to 7. The dependent variable, overall satisfaction, was coded as a single numeric item. The ten independent variables were each coded as single numeric items representing distinct library-experience dimensions. Table~\ref{tab:coding} summarizes the variable coding scheme.
+
+\begin{table}[H]
+\centering
+\caption{Variable Coding Scheme}
+\label{tab:coding}
+\begin{tabular}{lll}
+\toprule
+\textbf{Variable} & \textbf{Label} & \textbf{Coding} \\
+\midrule
+\multicolumn{3}{l}{\textit{Dependent Variable}} \\
+Overall Satisfaction & Y & 1--7 Likert scale \\
+\midrule
+\multicolumn{3}{l}{\textit{Independent Variables}} \\
+Facilities & FAC & 1--7 Likert scale \\
+Noise Control & NC & 1--7 Likert scale \\
+Technology & TECH & 1--7 Likert scale \\
+Space Organization & SO & 1--7 Likert scale \\
+Service Quality & SQ & 1--7 Likert scale \\
+Academic Resources & AR & 1--7 Likert scale \\
+Accessibility & ACC & 1--7 Likert scale \\
+Learning Support & LS & 1--7 Likert scale \\
+Peer Influence & PI & 1--7 Likert scale \\
+Safety \& Security & SS & 1--7 Likert scale \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Data Cleaning}
+Missing numeric values were excluded before estimation. No other data-cleaning steps were required because the synthetic dataset was generated with complete cases. When applied to real survey data, additional cleaning steps such as removing incomplete responses and checking for outliers should be performed.
+
+\section{Data Analysis Plan}
+
+\subsection{Descriptive Statistics}
+Table~\ref{tab:desc} presents the descriptive statistics for all variables. The dependent variable, overall satisfaction, had a mean of 4.50 (SD = 1.16), indicating moderate satisfaction among respondents. Among the independent variables, Security \& Safety received the highest mean rating (M = 5.51), while Learning Support received the lowest (M = 3.61).
+
+\begin{table}[H]
+\centering
+\caption{Descriptive Statistics (N = 213)}
+\label{tab:desc}
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Variable} & \textbf{N} & \textbf{Mean} & \textbf{SD} & \textbf{Min} & \textbf{Max} \\
+\midrule
+\multicolumn{6}{l}{\textit{Dependent Variable}} \\
+Overall Satisfaction & 213 & 4.50 & 1.16 & 1 & 7 \\
+\midrule
+\multicolumn{6}{l}{\textit{Independent Variables}} \\
+Facilities & 213 & 5.21 & 1.04 & 1 & 7 \\
+Noise Control & 213 & 4.82 & 1.31 & 2 & 7 \\
+Technology & 213 & 5.40 & 1.09 & 1 & 7 \\
+Space Organization & 213 & 4.95 & 1.31 & 2 & 7 \\
+Service Quality & 213 & 5.11 & 1.19 & 2 & 7 \\
+Academic Resources & 213 & 4.75 & 1.32 & 1 & 7 \\
+Accessibility & 213 & 5.04 & 1.29 & 1 & 7 \\
+Learning Support & 213 & 3.61 & 1.20 & 1 & 7 \\
+Peer Influence & 213 & 4.09 & 1.51 & 1 & 7 \\
+Safety \& Security & 213 & 5.51 & 1.29 & 2 & 7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Multicollinearity Check}
+Variance Inflation Factor (VIF) was computed for each predictor in the full ten-variable model to assess multicollinearity. VIF measures how much the variance of a regression coefficient is inflated due to correlation with other predictors. A VIF value below 5 indicates acceptable multicollinearity, while values above 10 suggest severe multicollinearity that may destabilize coefficient estimates.
+
+Table~\ref{tab:vif} shows that all ten predictors have VIF values well above 10, indicating severe multicollinearity across the full set of library-experience factors. This is expected because students who rate one aspect of the library experience positively tend to rate other aspects positively as well. The backward elimination procedure addresses this issue by iteratively removing the least useful predictor, thereby reducing multicollinearity in the nested models.
+
+\begin{table}[H]
+\centering
+\caption{Variance Inflation Factor (Full Model)}
+\label{tab:vif}
+\begin{tabular}{lr}
+\toprule
+\textbf{Variable} & \textbf{VIF} \\
+\midrule
+Facilities & 24.20 \\
+Safety \& Security & 18.99 \\
+Service Quality & 17.77 \\
+Accessibility & 14.56 \\
+Space Organization & 14.54 \\
+Noise Control & 13.23 \\
+Academic Resources & 13.09 \\
+Technology & 22.97 \\
+Learning Support & 9.16 \\
+Peer Influence & 7.99 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Backward Elimination Regression}
+The analysis begins with the full ten-predictor OLS regression model. Backward elimination is then applied: at each step, the predictor with the largest p-value is removed, and the next nested model is estimated. This process continues until only one predictor remains. Models are compared using R-squared, adjusted R-squared, AIC, and BIC. Higher R-squared and adjusted R-squared indicate more explained variance, while lower AIC and BIC indicate a better balance between model fit and complexity. BIC penalizes additional predictors more strongly than AIC.
+
+Table~\ref{tab:stepwise} summarizes the backward elimination results. The full ten-variable model explained 23.5\% of the variance in overall satisfaction (R-squared = 0.235, adjusted R-squared = 0.197). The AIC-optimal model contains five predictors (Step 6), while BIC selects the more parsimonious two-predictor model (Step 9). However, the two-predictor model is not statistically significant (F = 0.69, p = 0.503), and both coefficients are non-significant. The five-variable model at Step 6 (Facilities, Noise Control, Space Organization, Service Quality, Safety \& Security) provides the best AIC-based balance between fit and complexity.
+
+\begin{table}[H]
+\centering
+\caption{Backward Elimination Model Comparison}
+\label{tab:stepwise}
+\begin{tabular}{ccrrrrl}
+\toprule
+\textbf{Step} & \textbf{IVs} & \textbf{R$^2$} & \textbf{Adj-R$^2$} & \textbf{AIC} & \textbf{BIC} & \textbf{Dropped} \\
+\midrule
+1 & 10 & 0.2348 & 0.1969 & 631.68 & 668.66 & Peer Influence \\
+2 & 9 & 0.2348 & 0.2008 & 629.68 & 663.30 & Technology \\
+3 & 8 & 0.2345 & 0.2045 & 627.76 & 658.01 & Accessibility \\
+4 & 7 & 0.2339 & 0.2077 & 625.92 & 652.81 & Academic Resources \\
+5 & 6 & 0.2315 & 0.2091 & 624.59 & 648.12 & Learning Support \\
+6 & 5 & 0.2270 & 0.2084 & 623.83 & 644.00 & Safety \& Security \\
+7 & 4 & 0.2194 & 0.2044 & 623.92 & 640.72 & Space Organization \\
+8 & 3 & 0.2080 & 0.1966 & 625.02 & 638.46 & Facilities \\
+9 & 2 & 0.1611 & 0.1531 & 635.27 & 645.36 & Service Quality \\
+10 & 1 & 0.0865 & 0.0821 & 651.42 & 658.14 & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Best Model Selection}
+Based on the backward elimination results, the five-variable model at Step 6 is selected as the best model because it achieves the lowest AIC (623.83) and the highest adjusted R-squared (0.2084). The retained predictors are Facilities, Noise Control, Space Organization, Service Quality, and Safety \& Security.
+
+Table~\ref{tab:best} presents the coefficient estimates for the best model. The overall model is statistically significant (F = 12.16, p $<$ 0.001). Facilities, Noise Control, and Service Quality have positive, statistically significant coefficients, indicating that better physical facilities, more effective noise control, and higher service quality are associated with higher overall satisfaction. Space Organization and Safety \& Security have negative coefficients but are not statistically significant at the 0.05 level.
+
+\begin{table}[H]
+\centering
+\caption{Best Model Coefficients (5 Predictors, AIC-Optimal)}
+\label{tab:best}
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Variable} & \textbf{$\beta$} & \textbf{SE} & \textbf{p-value} & \textbf{95\% CI} & \textbf{Sig} \\
+\midrule
+Intercept & 1.331 & 0.659 & 0.045 & [0.033, 2.629] & * \\
+Facilities & 0.268 & 0.069 & $<$0.001 & [0.131, 0.404] & *** \\
+Noise Control & 0.271 & 0.054 & $<$0.001 & [0.164, 0.378] & *** \\
+Space Organization & $-$0.097 & 0.055 & 0.079 & [$-$0.204, 0.011] & \\
+Service Quality & 0.270 & 0.060 & $<$0.001 & [0.152, 0.388] & *** \\
+Safety \& Security & $-$0.079 & 0.056 & 0.155 & [$-$0.189, 0.030] & \\
+\midrule
+\multicolumn{6}{l}{R$^2$ = 0.227 \quad Adjusted R$^2$ = 0.208 \quad F(5, 207) = 12.16 \quad p $<$ 0.001} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Visualization}
+The analysis includes seven figures to support the findings. Figure~1 presents the demographic profile of respondents across gender, school, year of study, living situation, and library visit frequency. Figure~2 displays the mean Likert scores for all ten independent variables and the dependent variable with standard deviation error bars. Figure~3 shows a correlation heatmap of all variables. Figure~4 presents scatter plots of each independent variable against overall satisfaction with regression lines and 95\% confidence intervals. Figure~5 displays regression diagnostics including predicted versus actual values, residual plots, Q-Q plots, and coefficient bar charts. Figure~6 presents the VIF bar chart for all ten predictors. Figure~7 shows the backward elimination path with R-squared, adjusted R-squared, AIC, and BIC plotted against the number of predictors.
+
+\section{Expected Discussion and Recommendations}
+\textbf{What to do:} Interpret the findings and turn the results into practical suggestions.
+
+\textbf{Evidence/Output to insert:}
+\begin{itemize}
+    \item Supported and unsupported hypotheses.
+    \item Explanation of key findings.
+    \item Practical recommendations.
+    \item Limitations of the study.
+\end{itemize}
+
+\section{Final Outline}
+\textbf{What to do:} Organize the final report structure before submission.
+
+\textbf{Evidence/Output to insert:}
+\begin{itemize}
+    \item Final report outline.
+    \item Section-by-section checklist.
+\end{itemize}
+
+\section{Appendix}
+\textbf{What to do:} Attach supporting materials used in the report.
+
+\textbf{Evidence/Output to insert:}
+\begin{itemize}
+    \item Questionnaire.
+    \item Coding scheme.
+    \item Dashboard screenshots.
+    \item Regression table.
+\end{itemize}
+
+\end{document}

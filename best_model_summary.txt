@@ -1,0 +1,30 @@
+STEPWISE BACKWARD ELIMINATION — BEST MODEL
+==================================================
+Selected step        : 6
+Selection criterion  : aic
+# IVs                : 5
+Features             : ['Facilities', 'Noise_Control', 'Space_Organization', 'Service_Quality', 'Security_Safety']
+R²                   : 0.2270
+Adjusted R²          : 0.2084
+AIC                  : 623.83
+BIC                  : 644.00
+F-statistic          : 12.16  (p = 2.438e-10)
+
+Coefficients
+--------------------------------------------------
+  Facilities             β=  0.2675  p=   0.0002  ***
+  Noise_Control          β=  0.2714  p=   0.0000  ***
+  Space_Organization     β= -0.0966  p=   0.0788  
+  Service_Quality        β=  0.2700  p=   0.0000  ***
+  Security_Safety        β= -0.0793  p=   0.1550  
+
+All stepwise results  → stepwise_comparison.csv
+Comparison plot       → stepwise_comparison.png
+Best-model bar chart  → coefficients_best.png
+Best-model scatter    → best_model_scatter.png
+
+Optional: install mlxtend for automated backward elimination:
+  pip install mlxtend
+  from mlxtend.feature_selection import SequentialFeatureSelector
+  sfs = SequentialFeatureSelector(estimator, k_features=3,
+                                    forward=False, scoring='adj_r2')
