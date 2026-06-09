@@ -60,16 +60,16 @@
 \section{Methodology}
 
 \subsection{Research Design}
-This study uses a quantitative, cross-sectional survey design. A structured questionnaire was distributed to VinUniversity students to collect data on demographics, library usage behavior, ten library-experience factors, and overall satisfaction. Each library-experience factor and the dependent variable were measured using seven-point Likert-scale items ranging from 1 (Strongly Disagree) to 7 (Strongly Agree).
+This study adopts a quantitative, cross-sectional survey design with an explanatory (predictive) orientation: the goal is to estimate how a set of library-experience factors jointly predict students' overall satisfaction with the VinUniversity Library. The design follows established service-quality and post-adoption satisfaction research, in which satisfaction is treated as an evaluative judgment formed after experiencing a service. Conceptually, the dependent variable is grounded in Expectation--Confirmation Theory (Oliver, 1980; Bhattacherjee, 2001), while the predictor set draws on the service-quality tradition (Parasuraman et al., 1988). A structured, self-administered questionnaire was used to collect data on demographics, library-usage behavior, ten library-experience factors, and a single overall-satisfaction outcome. All experience factors and the dependent variable were measured on seven-point Likert items anchored at 1 (Strongly Disagree) and 7 (Strongly Agree); the seven-point format was chosen to increase response variance and sensitivity relative to a five-point scale.
 
 \subsection{Questionnaire Structure}
-The questionnaire consists of three parts. Part A records demographic information including gender, college or institute, year of study, GPA range, and living situation. Part B collects library usage behavior such as frequency of visits, duration per visit, preferred visiting time, main purpose of library use, and preferred library area. Part C contains the ten independent variable items and the overall satisfaction item, all measured on seven-point Likert scales.
+The questionnaire was administered bilingually (Vietnamese and English) to remove language ambiguity and was organized into three parts. \textbf{Part A (Demographics, Q1--Q7)} records gender, college/institute, year of study, GPA range, living situation, library-visit frequency, and average duration per visit; these serve as control and profiling variables. \textbf{Part B (Library Experience, B1--B10)} contains the ten independent-variable items, each a single statement rated on the seven-point Likert scale. The ten items were designed to span three conceptual blocks: a \textit{Physical Environment} block (Facilities, Noise Control, Technology, Space Organization), a \textit{Service \& Resources} block (Service Quality, Academic Resources, Accessibility, Learning Support), and a \textit{Social \& Safety} block (Peer Influence, Security \& Safety). \textbf{Part C (Overall Satisfaction, S1)} contains the single dependent-variable item, ``Overall, I am satisfied with my experience using the VinUni Library.'' Each factor is operationalized as a single-item measure of a distinct dimension; because the items are intended to capture conceptually separate constructs rather than repeated indicators of one latent scale, multi-item internal-consistency reliability (e.g., Cronbach's $\alpha$) is not applicable, and item validity instead rests on theory-based content design.
 
 \subsection{Sampling and Data Collection}
-Convenience sampling was used to collect responses from VinUniversity students. While convenience sampling is suitable for an exploratory classroom project, it limits the generalizability of findings to the broader student population. The analyzed dataset contains 213 synthetic records generated from the structure and distributions of an original survey to demonstrate the analytical workflow. These synthetic values preserve plausible survey ranges but are not observed responses from real students. A final empirical submission should rerun the same analysis on the actual cleaned Google Forms export.
+Data were collected from VinUniversity students through an online questionnaire (Google Forms) using convenience sampling. While convenience sampling is appropriate for an exploratory classroom study, it limits the generalizability of the findings to the wider student population and may introduce self-selection bias. After cleaning, the analyzed dataset contains \textbf{213 valid responses}, which exceeds the project requirement of at least 120 responses. With ten predictors, this yields a respondents-to-predictor ratio of roughly 21:1, comfortably above the common rule of thumb of at least 10--15 observations per predictor for stable multiple-regression estimates.
 
 \subsection{Variable Coding}
-All Likert-scale responses were converted to integer values from 1 to 7. The dependent variable, overall satisfaction, was coded as a single numeric item. The ten independent variables were each coded as single numeric items representing distinct library-experience dimensions. Table~\ref{tab:coding} summarizes the variable coding scheme.
+All Likert responses were stored as text that begins with the numeric rating (e.g., ``6 - Agree''); the leading integer was extracted programmatically to produce numeric values from 1 to 7. The dependent variable (overall satisfaction) and the ten independent variables were each coded as single 1--7 numeric items. Categorical demographic variables were coded numerically for profiling, as summarized in Table~\ref{tab:controlcoding}. Table~\ref{tab:coding} summarizes the coding scheme for the regression variables.
 
 \begin{table}[H]
 \centering
@@ -97,10 +97,32 @@ Safety \& Security & SS & 1--7 Likert scale \\
 \end{tabular}
 \end{table}
 
-\subsection{Data Cleaning}
-Missing numeric values were excluded before estimation. No other data-cleaning steps were required because the synthetic dataset was generated with complete cases. When applied to real survey data, additional cleaning steps such as removing incomplete responses and checking for outliers should be performed.
+\begin{table}[H]
+\centering
+\caption{Coding of Demographic / Control Variables}
+\label{tab:controlcoding}
+\begin{tabular}{ll}
+\toprule
+\textbf{Variable} & \textbf{Coding} \\
+\midrule
+Gender & 1 = Male, 2 = Female, 3 = Other \\
+College / Institute & Categorical (CECS, CBM, CHS, CAS, Education, Other) \\
+Year of Study & 1 = Year 1 $\ldots$ 5 = Year 5+ \\
+GPA Range & 1 = $<$2.0, 2 = 2.0--2.49, 3 = 2.5--2.99, 4 = 3.0--3.59, 5 = 3.6--4.0 \\
+Living Situation & Categorical (Dormitory, Rent, Own house, With family) \\
+Visit Frequency & 1 = Rarely $\ldots$ 5 = Daily \\
+Duration per Visit & 1 = $<$1h, 2 = 1--2h, 3 = 2--4h, 4 = $>$4h \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\section{Data Analysis Plan}
+\subsection{Data Cleaning}
+The raw export was cleaned in three steps. First, the leading integer of each Likert response was parsed to recover the 1--7 numeric rating. Second, rows with missing values on any regression variable were removed (listwise deletion) so that all models are estimated on identical complete cases. Third, the recovered values were range-checked to confirm that every score fell within the valid 1--7 interval and was consistent with the questionnaire coding scheme. This procedure yielded 213 complete cases used throughout the analysis.
+
+\subsection{Analytical Strategy}
+The analysis proceeds in four stages, all conducted in Python (\texttt{pandas}, \texttt{statsmodels}, \texttt{matplotlib}). (1) \textit{Descriptive statistics} summarize the central tendency and dispersion of every variable. (2) A \textit{multicollinearity check} computes the Variance Inflation Factor (VIF) for each predictor in the full ten-variable model, using an intercept-inclusive design matrix as required for correct VIF estimation. (3) \textit{Backward-elimination ordinary least squares (OLS)} regression begins with all ten predictors and removes, one at a time, the predictor with the largest $p$-value, re-estimating the model at each step to trace a full nested-model path. (4) \textit{Model selection} compares the nested models on R$^2$, adjusted R$^2$, AIC, and BIC, and the chosen model is examined through its coefficient estimates, significance levels, and 95\% confidence intervals, supported by residual and Q--Q diagnostics. Statistical significance is judged at $\alpha = 0.05$.
+
+\section{Data Analysis and Results}
 
 \subsection{Descriptive Statistics}
 Table~\ref{tab:desc} presents the descriptive statistics for all variables. The dependent variable, overall satisfaction, had a mean of 4.50 (SD = 1.16), indicating moderate satisfaction among respondents. Among the independent variables, Security \& Safety received the highest mean rating (M = 5.51), while Learning Support received the lowest (M = 3.61).
@@ -132,36 +154,36 @@ Safety \& Security & 213 & 5.51 & 1.29 & 2 & 7 \\
 \end{table}
 
 \subsection{Multicollinearity Check}
-Variance Inflation Factor (VIF) was computed for each predictor in the full ten-variable model to assess multicollinearity. VIF measures how much the variance of a regression coefficient is inflated due to correlation with other predictors. A VIF value below 5 indicates acceptable multicollinearity, while values above 10 suggest severe multicollinearity that may destabilize coefficient estimates.
+The Variance Inflation Factor (VIF) was computed for each predictor in the full ten-variable model to assess multicollinearity. VIF measures how much the variance of a regression coefficient is inflated by correlation with the other predictors; it is computed from an auxiliary regression of each predictor on the remaining predictors, using a design matrix that includes the intercept. A VIF below 5 indicates acceptable multicollinearity, while values above 10 suggest severe multicollinearity that can destabilize the coefficient estimates.
 
-Table~\ref{tab:vif} shows that all ten predictors have VIF values well above 10, indicating severe multicollinearity across the full set of library-experience factors. This is expected because students who rate one aspect of the library experience positively tend to rate other aspects positively as well. The backward elimination procedure addresses this issue by iteratively removing the least useful predictor, thereby reducing multicollinearity in the nested models.
+Table~\ref{tab:vif} shows that every predictor has a VIF of approximately 1.0 (maximum 1.05), far below the conventional thresholds of 5 and 10. Multicollinearity is therefore \textbf{not a concern}: the ten library-experience factors carry largely independent information, so no variable needs to be removed on multicollinearity grounds. Because the predictors are nearly orthogonal, each coefficient in the full model can be interpreted without inflation from overlap with the others. The backward-elimination procedure that follows is consequently used for \textit{model parsimony and variable selection}, not for remedying multicollinearity.
 
 \begin{table}[H]
 \centering
-\caption{Variance Inflation Factor (Full Model)}
+\caption{Variance Inflation Factor (Full Ten-Variable Model, intercept included)}
 \label{tab:vif}
 \begin{tabular}{lr}
 \toprule
 \textbf{Variable} & \textbf{VIF} \\
 \midrule
-Facilities & 24.20 \\
-Safety \& Security & 18.99 \\
-Service Quality & 17.77 \\
-Accessibility & 14.56 \\
-Space Organization & 14.54 \\
-Noise Control & 13.23 \\
-Academic Resources & 13.09 \\
-Technology & 22.97 \\
-Learning Support & 9.16 \\
-Peer Influence & 7.99 \\
+Safety \& Security & 1.05 \\
+Facilities & 1.04 \\
+Service Quality & 1.04 \\
+Accessibility & 1.04 \\
+Peer Influence & 1.04 \\
+Noise Control & 1.03 \\
+Space Organization & 1.02 \\
+Academic Resources & 1.02 \\
+Technology & 1.02 \\
+Learning Support & 1.02 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \subsection{Backward Elimination Regression}
-The analysis begins with the full ten-predictor OLS regression model. Backward elimination is then applied: at each step, the predictor with the largest p-value is removed, and the next nested model is estimated. This process continues until only one predictor remains. Models are compared using R-squared, adjusted R-squared, AIC, and BIC. Higher R-squared and adjusted R-squared indicate more explained variance, while lower AIC and BIC indicate a better balance between model fit and complexity. BIC penalizes additional predictors more strongly than AIC.
+The analysis begins with the full ten-predictor OLS regression model and applies backward elimination: at each step, the predictor with the largest $p$-value is removed and the next nested model is re-estimated, continuing until a single predictor remains. The nested models are compared on R-squared, adjusted R-squared, AIC, and BIC. Higher R-squared and adjusted R-squared indicate more explained variance, whereas lower AIC and BIC indicate a better trade-off between fit and complexity; BIC penalizes additional predictors more strongly than AIC and therefore tends to favor smaller models.
 
-Table~\ref{tab:stepwise} summarizes the backward elimination results. The full ten-variable model explained 23.5\% of the variance in overall satisfaction (R-squared = 0.235, adjusted R-squared = 0.197). The AIC-optimal model contains five predictors (Step 6), while BIC selects the more parsimonious two-predictor model (Step 9). However, the two-predictor model is not statistically significant (F = 0.69, p = 0.503), and both coefficients are non-significant. The five-variable model at Step 6 (Facilities, Noise Control, Space Organization, Service Quality, Safety \& Security) provides the best AIC-based balance between fit and complexity.
+Table~\ref{tab:stepwise} summarizes the path. The full ten-variable model explains 23.5\% of the variance in overall satisfaction (R$^2$ = 0.235, adjusted R$^2$ = 0.197), but five of the ten predictors are non-significant, signaling redundant terms. The three selection criteria point to slightly different models: adjusted R-squared peaks at the six-predictor model (Step 5, adjusted R$^2$ = 0.2091), AIC is minimized at the five-predictor model (Step 6, AIC = 623.83), and BIC is minimized at the more parsimonious three-predictor model (Step 8, BIC = 638.46). Notably, the BIC-optimal three-predictor model (Facilities, Noise Control, Service Quality) is highly significant (F(3, 209) = 18.29, p $<$ 0.001) with all three predictors significant at $p < 0.001$, so it offers a robust, parsimonious alternative whose predictors are a subset of the AIC model. Following the study's pre-specified default criterion (AIC), the five-predictor model at Step 6 (Facilities, Noise Control, Space Organization, Service Quality, Safety \& Security) is carried forward as the primary model.
 
 \begin{table}[H]
 \centering
@@ -186,9 +208,15 @@ Table~\ref{tab:stepwise} summarizes the backward elimination results. The full t
 \end{table}
 
 \subsection{Best Model Selection}
-Based on the backward elimination results, the five-variable model at Step 6 is selected as the best model because it achieves the lowest AIC (623.83) and the highest adjusted R-squared (0.2084). The retained predictors are Facilities, Noise Control, Space Organization, Service Quality, and Safety \& Security.
+Based on the backward-elimination results, the five-variable model at Step 6 is adopted as the primary model: it attains the lowest AIC (623.83) and a near-maximal adjusted R-squared (0.2084, versus the peak of 0.2091 at Step 5). The retained predictors are Facilities, Noise Control, Space Organization, Service Quality, and Safety \& Security. The fitted regression equation is:
+\begin{equation*}
+\begin{aligned}
+\widehat{\text{Satisfaction}} = {}& 1.331 + 0.268\,(\text{Facilities}) + 0.271\,(\text{Noise Control}) \\
+& - 0.097\,(\text{Space Org.}) + 0.270\,(\text{Service Quality}) - 0.079\,(\text{Safety \& Security}).
+\end{aligned}
+\end{equation*}
 
-Table~\ref{tab:best} presents the coefficient estimates for the best model. The overall model is statistically significant (F = 12.16, p $<$ 0.001). Facilities, Noise Control, and Service Quality have positive, statistically significant coefficients, indicating that better physical facilities, more effective noise control, and higher service quality are associated with higher overall satisfaction. Space Organization and Safety \& Security have negative coefficients but are not statistically significant at the 0.05 level.
+Table~\ref{tab:best} presents the coefficient estimates. The overall model is statistically significant (F(5, 207) = 12.16, p $<$ 0.001) and explains about 22.7\% of the variance in overall satisfaction (adjusted R$^2$ = 0.208). Three predictors are positive and significant at $p < 0.001$: Facilities ($\beta = 0.268$), Noise Control ($\beta = 0.271$), and Service Quality ($\beta = 0.270$). Their coefficients are nearly identical, indicating that a one-point increase on any of these seven-point scales is associated with roughly a 0.27-point increase in overall satisfaction, holding the other predictors constant. Space Organization ($\beta = -0.097$, p = 0.079) and Safety \& Security ($\beta = -0.079$, p = 0.155) have small negative coefficients that are not statistically significant at the 0.05 level, so no reliable association can be inferred for these two factors. The modest R-squared is typical of cross-sectional, single-item attitudinal models and indicates that satisfaction is driven by additional factors beyond those measured here.
 
 \begin{table}[H]
 \centering

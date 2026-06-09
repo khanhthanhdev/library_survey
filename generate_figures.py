@@ -362,14 +362,16 @@ print("   ✅ chart_5_regression_results.png")
 # FIG 6 — VIF bar chart
 # ══════════════════════════════════════════════════════════════
 print("📊 Fig 6: VIF...")
-X_no_const = numeric[likert_names]
+# VIF must be computed on a design matrix that includes the intercept;
+# omitting the constant artificially inflates every VIF.
+X_vif = sm.add_constant(numeric[likert_names])
 vifs = pd.Series(
     [
-        variance_inflation_factor(X_no_const.values, i)
-        for i in range(X_no_const.shape[1])
+        variance_inflation_factor(X_vif.values, i)
+        for i in range(X_vif.shape[1])
     ],
-    index=likert_names,
-).sort_values(ascending=False)
+    index=X_vif.columns,
+).drop("const").sort_values(ascending=False)
 fig, ax = plt.subplots(figsize=(10, 6))
 colors = [
     "#e74c3c" if v > 10 else "#ffa502" if v > 5 else "#2ecc71" for v in vifs.values
@@ -390,7 +392,7 @@ ax.axvline(
 )
 ax.set_xlabel("Variance Inflation Factor (VIF)")
 ax.set_title(
-    "Multicollinearity Check — All 10 IVs have VIF < 3 (no issues)",
+    "Multicollinearity Check — All 10 IVs have VIF ≈ 1 (no issues)",
     fontsize=13,
     fontweight="bold",
 )
