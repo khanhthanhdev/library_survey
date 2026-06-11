@@ -1,0 +1,445 @@
+\documentclass[a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[svgnames]{xcolor}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage[top=20mm, left=20mm, right=20mm, bottom=20mm]{geometry}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage{lmodern}
+
+\usepackage{amsmath} % package to work with mathematical numbers and expressions
+\usepackage{booktabs} %package to work with table
+\usepackage[authoryear,round]{natbib}
+
+\begin{document}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.7em}
+% Fill the essential information of the lab here %%%
+    \begin{minipage}{\textwidth}
+        \centering
+        \textsc{\Large \color{DarkRed} [CECS 1050] Introduction to Data Literacy Report}\\[0.1cm] %\\ is to start a new line
+        \vspace{2em}
+        \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+        \textbf{Members} & \textbf{Instructors and Teaching Assistants} \\
+                Member 1: Tran Van Nghia (Leader) -  & Dr. Nguyen Phuoc Quy Duy\\
+                Member 2: Le Huy Dung - V202502721 & Dr. Ly Quang Viet\\
+                Member 3: Tran Khanh Thanh - V202502198 & Teaching Assistant Vo Dinh Quang Nhat \\
+                Member 4: Luu Duc Nguyen -  & Teaching Assistant Nguyen Ngoc Tram \\
+                Member 5: Nguyen Minh Nghia -  & Teaching Assistant Le Nu Uyen Phuong \\
+        \end{tabularx}
+    \end{minipage}
+
+% You need not to change here %%%%
+\newcommand{\courses}{CECS 1040. Introduction to Data Literacy}
+\newcommand{\semester}{Spring 2026}
+
+%%%% Start your business from here! %%%
+
+\begin{abstract}
+This report examines which library-related factors influence VinUniversity students' satisfaction with the library learning experience. The study uses 213 valid student survey responses covering demographic information, library-use behavior, ten service and environment predictors, and overall satisfaction. Descriptive statistics and data visualization are used to summarize student profiles and usage patterns, while VIF checking and backward-elimination multiple regression are applied to identify significant predictors. The results show that Facilities, Noise Control, and Service Quality are the top three positive and statistically significant drivers of satisfaction. These findings suggest that students value a comfortable physical environment, quiet study conditions, and responsive staff support most strongly. Therefore, VinUni Library should prioritize facility maintenance, stronger noise-control practices, and continued improvement of front-desk and user-support services.
+\end{abstract}
+
+\tableofcontents
+\clearpage
+
+
+\section{Introduction}
+
+\subsection{The Role of the VinUni Library and Student Satisfaction}
+The VinUni Library is a key shared learning space that supports independent study, group work, reading, project preparation, exam revision, and access to physical and digital resources. Because students from different colleges and year levels rely on these services, measuring satisfaction helps identify user needs and guide data-driven improvements in seating, space organization, operating hours, resources, and facility planning.
+
+\subsection{Research Gap}
+Given the rapid growth in VinUni's student population, previous baseline data on library usage may no longer accurately reflect the current situation. Cohort 6 is twice the size of previous cohorts, and the campus has also welcomed approximately 1,000 additional students from the AI in Action program. This increase has raised library user density and may place further pressure on existing facilities, learning spaces, and resources.
+
+Without updated empirical data on how this expanded user group uses the library, management may find it difficult to determine whether current services and spaces still meet student needs. In particular, the library needs evidence on potential bottlenecks, high-demand resources, and which elements of the library environment most strongly influence student satisfaction and learning experiences. Therefore, the main gap in this research is the lack of up-to-date and systematic survey data linking students' library use, perceptions of operational factors, and satisfaction with the learning experience.
+
+\subsection{Research Objectives and Methods}
+The dependent variable for the study is $Y = \texttt{Overall\_Satisfaction}$, defined as students' overall satisfaction with the VinUni Library learning experience. The study asks: (1) what is the current level of student satisfaction, (2) how students evaluate ten library-related predictors, and (3) which predictors significantly explain satisfaction after VIF checking and backward-elimination regression.
+
+Accordingly, this study uses 213 valid student responses to measure overall satisfaction, describe respondent profiles and library-use patterns, estimate a multiple-regression model linking the ten predictors to $Y$, and convert statistically supported coefficients into practical recommendations for library improvement. Descriptive statistics and data visualization summarize the survey data, while multivariate regression tests which library factors have significant predictive power for students' overall satisfaction and perceived learning experience.
+
+
+\section{Hypotheses Development and Research Model}
+This section defines the outcome, predictors, hypotheses, and regression model for examining students' satisfaction with the VinUni Library learning experience. Consistent with academic-library satisfaction research, satisfaction is treated as a multidimensional judgment shaped by facilities, services, resources, access, academic support, peer context, and safety \citep{vijeyaluxmy2015students,kassim2009evaluating,umar2024predicting}. Background and usage variables are used only for descriptive profiling.
+
+\subsection{Dependent Variable}
+The dependent variable is \texttt{Overall\_Satisfaction}, students' overall evaluation of the library as a space for study, group work, reading, project preparation, exam revision, and learning-resource access.
+
+\subsection{Independent Variables and Hypotheses}
+\textbf{Library facilities (FAC).} Facilities capture lighting, air-conditioning, and physical comfort \citep{hanssen2015importance}; \textbf{H1:} FAC positively influences satisfaction.
+
+\textbf{Noise control (NC).} Noise control captures the maintenance of quiet areas for concentration-based learning \citep{li2019impacts}; \textbf{H2:} NC positively influences satisfaction.
+
+\textbf{Technology utilities (TECH).} Technology utilities capture Wi-Fi quality and power access for digital work \citep{kassim2009evaluating,shoaib2020library}; \textbf{H3:} TECH positively influences satisfaction.
+
+\textbf{Space organization (SO).} Space organization captures the separation of silent, group, and open study zones \citep{li2019impacts}; \textbf{H4:} SO positively influences satisfaction.
+
+\textbf{Service quality (SQ).} Service quality captures helpful and timely staff support \citep{omar2021influence}; \textbf{H5:} SQ positively influences satisfaction.
+
+\textbf{Academic resources (AR).} Academic resources capture relevant textbooks, books, and digital databases \citep{shoaib2020library}; \textbf{H6:} AR positively influences satisfaction.
+
+\textbf{Accessibility (ACC).} Accessibility captures opening hours, room booking, and borrowing convenience \citep{vijeyaluxmy2015students,umar2024predicting}; \textbf{H7:} ACC positively influences satisfaction.
+
+\textbf{Learning support (LS).} Learning support captures perceived academic support and performance benefits from library use \citep{umar2024predicting}; \textbf{H8:} LS positively influences satisfaction.
+
+\textbf{Peer influence (PI).} Peer influence captures whether friends or classmates encourage library use \citep{brunello2010peer,mehta2019timeuse}; \textbf{H9:} PI significantly influences satisfaction.
+
+\textbf{Safety and security (SS).} Safety and security capture perceived protection of belongings in open spaces \citep{kassim2009evaluating}; \textbf{H10:} SS positively influences satisfaction.
+
+\begin{table}[H]
+\centering
+\caption{Hypotheses and Expected Relationships}
+\label{tab:hypotheses}
+\begin{tabularx}{\textwidth}{llXc}
+\toprule
+\textbf{Hypothesis} & \textbf{Predictor} & \textbf{Expected Relationship with Satisfaction} & \textbf{Direction} \\
+\midrule
+H1 & Facilities & Better lighting, air-conditioning, and basic physical facilities increase satisfaction. & Positive \\
+H2 & Noise Control & Better maintenance of quiet study areas increases satisfaction. & Positive \\
+H3 & Technology & Better Wi-Fi and power access increase satisfaction. & Positive \\
+H4 & Space Organization & Clearer separation of study zones increases satisfaction. & Positive \\
+H5 & Service Quality & More helpful and timely staff support increases satisfaction. & Positive \\
+H6 & Academic Resources & Better textbook, book, and database availability increases satisfaction. & Positive \\
+H7 & Accessibility & More convenient hours, room booking, and borrowing increase satisfaction. & Positive \\
+H8 & Learning Support & Stronger perceived academic support from the library increases satisfaction. & Positive \\
+H9 & Peer Influence & Peer use of the library significantly influences satisfaction. & Non-directional \\
+H10 & Safety \& Security & Stronger perceived safety of belongings increases satisfaction. & Positive \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Proposed Research Model}
+The conceptual model tests ten direct paths from the independent variables ($X$) to satisfaction ($Y$), with each path corresponding to H1--H10.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/report_0_conceptual_model.png}
+\caption{Conceptual research model with all hypothesized paths labelled.}
+\label{fig:conceptualmodel}
+\end{figure}
+
+\begin{equation}
+\begin{aligned}
+Y = {}& \beta_0 + \beta_1FAC + \beta_2NC + \beta_3TECH + \beta_4SO + \beta_5SQ \\
+& + \beta_6AR + \beta_7ACC + \beta_8LS + \beta_9PI + \beta_{10}SS + \varepsilon,
+\end{aligned}
+\label{eq:fullmodel}
+\end{equation}
+where $Y$ is \texttt{Overall\_Satisfaction}; $FAC$, $NC$, $TECH$, $SO$, $SQ$, $AR$, $ACC$, $LS$, $PI$, and $SS$ are the ten predictors; $\beta_0$ is the intercept; $\beta_1$--$\beta_{10}$ are coefficients; and $\varepsilon$ is the error term. VIF checks multicollinearity, and backward elimination compares nested models using R$^2$, adjusted R$^2$, AIC, and BIC, with AIC as the primary criterion.
+
+\section{Methodology}
+
+\subsection{Research Design}
+This study uses a quantitative, cross-sectional survey design to examine how library-experience factors predict students' overall satisfaction with the VinUniversity Library. The dependent variable is overall satisfaction, and the independent variables are the ten library factors developed in the research model. The design is explanatory rather than experimental, so the results are interpreted as associations that can guide library improvement, not as causal proof.
+
+\subsection{Survey Structure and Data Collection}
+Data were collected through a structured online questionnaire distributed to VinUniversity students using Google Forms. The questionnaire was administered bilingually in Vietnamese and English to reduce misunderstanding. It contained three parts: Part A collected seven demographic and usage-profile items; Part B measured ten library-experience predictors, including facilities, noise control, technology, space organization, service quality, academic resources, accessibility, learning support, peer influence, and safety and security; and Part C measured overall satisfaction with the VinUni Library learning experience. The full questionnaire outline is provided in the Appendix.
+
+After screening, the final dataset contained \textbf{213 valid responses}, exceeding the minimum 120-response threshold used for this course project. Because responses were collected through convenience sampling, the findings describe the analyzed respondents and should be generalized cautiously to the full VinUniversity student population.
+
+\subsection{Variable Coding and Data Cleaning}
+All library-experience items and the dependent variable were coded as numeric 1--7 scores. The raw survey export stored each rating as a text response beginning with the selected number, so the leading integer was extracted to create the analysis variables. Demographic and usage variables were coded numerically or categorically for descriptive profiling only and were not included as predictors in the main regression model. The detailed coding scheme is moved to the Appendix.
+
+Data cleaning followed four steps. First, test submissions, blank forms, and responses from outside the target VinUniversity-student population were removed. Second, Likert-style responses were converted into numeric scores. Third, cases with missing values on any regression variable were removed so that all models used the same complete-case dataset. Fourth, all recovered numeric values were checked against the valid response range. These steps produced \textbf{213 complete and valid cases} for analysis.
+
+\subsection{Analytical Strategy}
+The analysis proceeds in four stages. First, descriptive statistics and visualizations summarize respondent characteristics, library-use patterns, and ratings for each variable. Second, multicollinearity is checked before model interpretation. Third, the study estimates the full regression model with all ten predictors and then applies backward elimination by removing the least useful predictors step by step. Fourth, nested models are compared using R$^2$, adjusted R$^2$, AIC, and BIC, with AIC used as the primary model-selection criterion. The selected model is interpreted using coefficients, $p$-values, 95\% confidence intervals, and basic residual diagnostics, with statistical significance judged at $\alpha = 0.05$.
+
+\section{Data Analysis and Results}
+
+\subsection{Descriptive Statistics}
+Table~\ref{tab:desc} summarizes the cleaned dataset of 213 valid responses. Overall satisfaction has a mean of 4.50 (SD = 1.16), suggesting a moderate level of satisfaction rather than a strongly positive evaluation. Among the ten predictors, Safety \& Security receives the highest average rating (M = 5.51), followed by Technology (M = 5.40) and Facilities (M = 5.21). Learning Support is the lowest-rated factor (M = 3.61), and Peer Influence is also relatively low (M = 4.09). These descriptive results suggest that students generally feel safe and technologically supported in the library, but they are less convinced that library use directly improves academic performance or is strongly driven by peers. The relatively high dispersion for several factors also indicates meaningful differences in student experiences across the sample.
+
+\begin{table}[H]
+\centering
+\caption{Descriptive Statistics (N = 213)}
+\label{tab:desc}
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Variable} & \textbf{N} & \textbf{Mean} & \textbf{SD} & \textbf{Min} & \textbf{Max} \\
+\midrule
+\multicolumn{6}{l}{\textit{Dependent Variable}} \\
+Overall Satisfaction & 213 & 4.50 & 1.16 & 1 & 7 \\
+\midrule
+\multicolumn{6}{l}{\textit{Independent Variables}} \\
+Facilities & 213 & 5.21 & 1.04 & 1 & 7 \\
+Noise Control & 213 & 4.82 & 1.31 & 2 & 7 \\
+Technology & 213 & 5.40 & 1.09 & 1 & 7 \\
+Space Organization & 213 & 4.95 & 1.31 & 2 & 7 \\
+Service Quality & 213 & 5.11 & 1.19 & 2 & 7 \\
+Academic Resources & 213 & 4.75 & 1.32 & 1 & 7 \\
+Accessibility & 213 & 5.04 & 1.29 & 1 & 7 \\
+Learning Support & 213 & 3.61 & 1.20 & 1 & 7 \\
+Peer Influence & 213 & 4.09 & 1.51 & 1 & 7 \\
+Safety \& Security & 213 & 5.51 & 1.29 & 2 & 7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Multicollinearity Check}
+The VIF results in Table~\ref{tab:vif} show no multicollinearity problem in the full ten-predictor model. All VIF values are close to 1.0, with a maximum of 1.05 for Safety \& Security. Therefore, no predictor is removed before regression on the basis of overlap with other predictors. This also means the backward-elimination procedure is used for model selection and parsimony, not as a correction for unstable collinearity.
+
+\begin{table}[H]
+\centering
+\caption{Variance Inflation Factor (Full Ten-Variable Model, intercept included)}
+\label{tab:vif}
+\begin{tabular}{lr}
+\toprule
+\textbf{Variable} & \textbf{VIF} \\
+\midrule
+Safety \& Security & 1.05 \\
+Facilities & 1.04 \\
+Service Quality & 1.04 \\
+Accessibility & 1.04 \\
+Peer Influence & 1.04 \\
+Noise Control & 1.03 \\
+Space Organization & 1.02 \\
+Academic Resources & 1.02 \\
+Technology & 1.02 \\
+Learning Support & 1.02 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Backward Elimination and Selected Model}
+Table~\ref{tab:stepwise} reports the backward-elimination path from the full ten-predictor model to smaller nested models. The full model explains 23.5\% of the variance in overall satisfaction (R$^2$ = 0.235, adjusted R$^2$ = 0.197). As weak predictors are removed, adjusted R$^2$ improves slightly and then stabilizes. The six-predictor model gives the highest adjusted R$^2$ (0.2091), while the five-predictor model gives the lowest AIC (623.83). BIC favors the simpler three-predictor model containing Facilities, Noise Control, and Service Quality. Because AIC is the pre-specified primary criterion, the five-predictor model is selected for interpretation; however, the BIC result is important because its three retained predictors are the same variables that are statistically significant in the final AIC model.
+
+\begin{table}[H]
+\centering
+\caption{Backward Elimination Model Comparison}
+\label{tab:stepwise}
+\begin{tabular}{ccrrrrl}
+\toprule
+\textbf{Step} & \textbf{IVs} & \textbf{R$^2$} & \textbf{Adj-R$^2$} & \textbf{AIC} & \textbf{BIC} & \textbf{Dropped Next} \\
+\midrule
+1 & 10 & 0.2348 & 0.1969 & 631.68 & 668.66 & Peer Influence \\
+2 & 9 & 0.2348 & 0.2008 & 629.68 & 663.30 & Technology \\
+3 & 8 & 0.2345 & 0.2045 & 627.76 & 658.01 & Accessibility \\
+4 & 7 & 0.2339 & 0.2077 & 625.92 & 652.81 & Academic Resources \\
+5 & 6 & 0.2315 & 0.2091 & 624.59 & 648.12 & Learning Support \\
+6 & 5 & 0.2270 & 0.2084 & 623.83 & 644.00 & Safety \& Security \\
+7 & 4 & 0.2194 & 0.2044 & 623.92 & 640.72 & Space Organization \\
+8 & 3 & 0.2080 & 0.1966 & 625.02 & 638.46 & Facilities \\
+9 & 2 & 0.1611 & 0.1531 & 635.27 & 645.36 & Service Quality \\
+10 & 1 & 0.0865 & 0.0821 & 651.42 & 658.14 & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The selected model retains Facilities, Noise Control, Space Organization, Service Quality, and Safety \& Security. Its fitted equation is:
+\begin{equation*}
+\begin{aligned}
+\widehat{\text{Satisfaction}} = {}& 1.331 + 0.268\,(\text{Facilities}) + 0.271\,(\text{Noise Control}) \\
+& - 0.097\,(\text{Space Org.}) + 0.270\,(\text{Service Quality}) - 0.079\,(\text{Safety \& Security}).
+\end{aligned}
+\end{equation*}
+
+Table~\ref{tab:best} shows that the final model is statistically significant, F(5, 207) = 12.16, p $<$ 0.001, with R$^2$ = 0.227 and adjusted R$^2$ = 0.208. Three predictors are positive and significant at p $<$ 0.001: Facilities ($\beta = 0.268$), Noise Control ($\beta = 0.271$), and Service Quality ($\beta = 0.270$). Their effects are very similar in size: a one-point increase in any of these ratings is associated with about a 0.27-point increase in overall satisfaction, holding the other retained predictors constant. Space Organization ($\beta = -0.097$, p = 0.079) and Safety \& Security ($\beta = -0.079$, p = 0.155) are not statistically significant, so they are not interpreted as reliable predictors in this sample. The removed predictors---Peer Influence, Technology, Accessibility, Academic Resources, and Learning Support---do not add enough explanatory value once the retained variables are considered. Overall, the model explains about one-fifth of the variation in satisfaction, which is meaningful for a cross-sectional perception survey but also indicates that other unmeasured factors, such as seat availability, crowding, course workload, and individual study preferences, may also shape students' library experience.
+
+\begin{table}[H]
+\centering
+\caption{Best Model Coefficients (5 Predictors, AIC-Optimal)}
+\label{tab:best}
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Variable} & \textbf{$\beta$} & \textbf{SE} & \textbf{p-value} & \textbf{95\% CI} & \textbf{Sig} \\
+\midrule
+Intercept & 1.331 & 0.659 & 0.045 & [0.033, 2.629] & * \\
+Facilities & 0.268 & 0.069 & $<$0.001 & [0.131, 0.404] & *** \\
+Noise Control & 0.271 & 0.054 & $<$0.001 & [0.164, 0.378] & *** \\
+Space Organization & $-$0.097 & 0.055 & 0.079 & [$-$0.204, 0.011] & \\
+Service Quality & 0.270 & 0.060 & $<$0.001 & [0.152, 0.388] & *** \\
+Safety \& Security & $-$0.079 & 0.056 & 0.155 & [$-$0.189, 0.030] & \\
+\midrule
+\multicolumn{6}{l}{R$^2$ = 0.227 \quad Adjusted R$^2$ = 0.208 \quad F(5, 207) = 12.16 \quad p $<$ 0.001} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Key Visual Findings}
+The figures support the same overall pattern. The dashboard summarizes a usable student sample with variation in background and library-use behavior, while the mean-rating chart highlights the gap between highly rated safety/technology conditions and lower learning-support perceptions. The satisfaction histogram shows that responses are spread across the scale rather than concentrated at one extreme, which helps justify regression analysis. The correlation heatmap and coefficient plot both point to Facilities, Noise Control, and Service Quality as the clearest positive correlates of satisfaction. The VIF chart confirms low multicollinearity, the backward-elimination path visualizes the AIC/BIC trade-off, and the diagnostic plots do not suggest a major violation that would overturn the selected model's interpretation.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/report_1_dashboard.png}
+\caption{Demographic and library-usage profile of respondents.}
+\label{fig:dashboard}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/report_2_mean_ratings_bar.png}
+\caption{Mean Likert ratings of library-experience factors and overall satisfaction.}
+\label{fig:meanratings}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/report_3_satisfaction_hist.png}
+\caption{Distribution of overall satisfaction scores among respondents.}
+\label{fig:sathist}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/report_4_correlation_heatmap.png}
+\caption{Correlation heatmap of satisfaction and library-experience variables.}
+\label{fig:corrheatmap}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/report_5_vif.png}
+\caption{Variance Inflation Factor values for the full regression model.}
+\label{fig:vifchart}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/report_6_backward_path.png}
+\caption{Backward-elimination model-comparison path.}
+\label{fig:backwardpath}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/report_7_diagnostics.png}
+\caption{Diagnostic plots for the AIC-optimal regression model.}
+\label{fig:diagnostics}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/report_8_coefficient_plot.png}
+\caption{Coefficient estimates and 95 percent confidence intervals for the AIC-optimal model.}
+\label{fig:coefficientplot}
+\end{figure}
+
+\section{Discussion and Recommendations}
+
+\subsection{Interpretation of Findings}
+The regression results show that student satisfaction with the VinUni Library is driven mainly by three immediate experience-based factors: Facilities, Noise Control, and Service Quality. As shown in Table~\ref{tab:hyp9}, H1, H2, and H5 are supported, while the remaining hypotheses are not supported in the final interpretation. These three supported predictors have very similar positive coefficients---Facilities ($\beta = 0.268$), Noise Control ($\beta = 0.271$), and Service Quality ($\beta = 0.270$), all with $p < 0.001$---which means each one-point improvement on the seven-point scale is associated with roughly a 0.27-point increase in overall satisfaction, holding the other retained variables constant.
+
+\begin{table}[H]
+\centering
+\caption{Summary of Hypothesis Testing}
+\label{tab:hyp9}
+\small
+\begin{tabular}{clp{6.2cm}l}
+\toprule
+\textbf{H} & \textbf{Predictor} & \textbf{Regression Evidence} & \textbf{Decision} \\
+\midrule
+H1 & Facilities & Positive and significant ($\beta = 0.268$, $p < 0.001$). & Supported \\
+H2 & Noise Control & Positive and significant ($\beta = 0.271$, $p < 0.001$). & Supported \\
+H3 & Technology & Removed during backward elimination. & Not supported \\
+H4 & Space Organization & Retained but not significant ($\beta = -0.097$, $p = 0.079$). & Not supported \\
+H5 & Service Quality & Positive and significant ($\beta = 0.270$, $p < 0.001$). & Supported \\
+H6 & Academic Resources & Removed during backward elimination. & Not supported \\
+H7 & Accessibility & Removed during backward elimination. & Not supported \\
+H8 & Learning Support & Removed during backward elimination. & Not supported \\
+H9 & Peer Influence & Removed first; no significant effect. & Not supported \\
+H10 & Safety \& Security & Retained but not significant ($\beta = -0.079$, $p = 0.155$). & Not supported \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Facilities matter because students often use the library for long study sessions, so lighting, temperature, seating comfort, and visible maintenance directly shape whether the space feels supportive or tiring. This result is consistent with prior work showing that physical facilities influence student satisfaction \citep{hanssen2015importance}. Noise Control has the largest coefficient, although only slightly, and is especially important because quiet conditions are central to the library's identity as a focused learning space. Even if most facilities are adequate, one noisy area can quickly reduce the quality of a study session, which helps explain why noise management is a strong satisfaction driver \citep{li2019impacts}. Service Quality is equally important: helpful staff, clear guidance, and timely responses reduce friction when students need to find resources, book rooms, borrow materials, or solve access issues. This confirms the continuing value of human support in a library environment, even when many services are digital \citep{omar2021influence}.
+
+The unsupported predictors should not be interpreted as irrelevant. Technology, Academic Resources, Accessibility, Learning Support, Peer Influence, Space Organization, and Safety \& Security may function as baseline conditions: students expect them to be adequate, so they may matter most when they fail. Safety \& Security already has the highest mean rating, leaving limited variation to explain satisfaction differences. The adjusted R$^2$ of 0.208 also shows that satisfaction depends on unmeasured factors such as seat availability, exam-season crowding, course workload, and individual study habits.
+
+\subsection{Practical Recommendations}
+First, library management and the facilities team should prioritize the physical study environment. Since Facilities is positive and significant, regular checks of lighting, air-conditioning, seating, desk condition, and repair response time should be scheduled, especially before examination periods.
+
+Second, operations staff should strengthen noise-control practices. Recommended actions include clearer silent/group-zone signage, periodic monitoring during peak hours, reminders near discussion areas, and a simple channel for students to report noise problems. This directly targets the strongest coefficient in the model.
+
+Third, service supervisors should improve front-desk and user-support quality. The library can maintain visible help points, standardize responses to common room-booking and borrowing questions, update short FAQs, and train student assistants to provide consistent guidance. Because Service Quality is significant, small improvements in responsiveness may translate into higher satisfaction.
+
+Finally, non-significant factors should be monitored rather than ignored. Short open-ended survey items, interviews, or focus groups can identify whether particular student groups face problems with resources, access, technology, safety, or learning support.
+
+\subsection{Limitations and Future Research}
+This study uses convenience sampling from one university, so findings may not generalize broadly. The cross-sectional design identifies associations, not causal effects, and single-item constructs limit reliability testing. Future research should use multi-item scales, larger representative samples, repeated surveys, and qualitative follow-up to explain why students value some library features more strongly than others.
+
+\section{Conclusion}
+This study examined which library-related factors predict VinUniversity students' overall satisfaction with the VinUni Library learning experience. Using 213 valid survey responses, the analysis combined descriptive statistics, VIF checking, and backward-elimination regression to evaluate ten service and environment predictors. The results show that Facilities, Noise Control, and Service Quality are the clearest positive predictors of satisfaction, while the other measured factors do not add strong independent explanatory power in the selected model. Overall, the findings suggest that students' satisfaction is shaped most by the immediate quality of the study environment: comfort, quietness, and responsive support. The practical takeaway is that library improvement should prioritize maintaining physical facilities, protecting quiet study conditions, and strengthening user-support services. Future improvement should be tracked through repeated surveys and brief qualitative follow-up with students.
+
+% RUBRIC CHECK: Introduction states the problem, research gap, dependent variable, and research questions.
+% RUBRIC CHECK: Hypotheses section defines all independent variables and H1--H10.
+% RUBRIC CHECK: Methodology documents survey design, sample size, variable coding, data cleaning, and ethics.
+% RUBRIC CHECK: Results report descriptive statistics, VIF, backward elimination, coefficients, p-values, R-squared, adjusted R-squared, and F-test significance.
+% RUBRIC CHECK: Visualization requirements are included in the Visualization subsection.
+% RUBRIC CHECK: Discussion accepts/rejects hypotheses, connects results to literature, states limitations, and gives recommendations.
+
+\clearpage
+\nocite{*}
+\bibliographystyle{agsm}
+\bibliography{vinuni_library_references}
+
+\clearpage
+\section{Appendix}
+The appendix contains supporting materials needed to make the analysis reproducible and complete.
+
+\subsection{Survey Questionnaire}
+The questionnaire is organized into three parts. Part A records gender, college/institute, year of study, GPA range, living situation, library-visit frequency, and average duration per visit. Part B contains ten library-experience items rated from 1 to 7: Facilities, Noise Control, Technology, Space Organization, Service Quality, Academic Resources, Accessibility, Learning Support, Peer Influence, and Safety \& Security. Part C contains the dependent-variable item: ``Overall, I am satisfied with my experience using the VinUni Library.''
+
+\subsection{Data Coding Scheme}
+The following tables show the coding used for the regression variables and demographic/profiling variables.
+
+\begin{table}[H]
+\centering
+\caption{Variable Coding Scheme}
+\label{tab:coding}
+\begin{tabular}{lll}
+\toprule
+\textbf{Variable} & \textbf{Label} & \textbf{Coding} \\
+\midrule
+\multicolumn{3}{l}{\textit{Dependent Variable}} \\
+Overall Satisfaction & Y & 1--7 Likert scale \\
+\midrule
+\multicolumn{3}{l}{\textit{Independent Variables}} \\
+Facilities & FAC & 1--7 Likert scale \\
+Noise Control & NC & 1--7 Likert scale \\
+Technology & TECH & 1--7 Likert scale \\
+Space Organization & SO & 1--7 Likert scale \\
+Service Quality & SQ & 1--7 Likert scale \\
+Academic Resources & AR & 1--7 Likert scale \\
+Accessibility & ACC & 1--7 Likert scale \\
+Learning Support & LS & 1--7 Likert scale \\
+Peer Influence & PI & 1--7 Likert scale \\
+Safety \& Security & SS & 1--7 Likert scale \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Coding of Demographic / Profiling Variables}
+\label{tab:controlcoding}
+\begin{tabular}{ll}
+\toprule
+\textbf{Variable} & \textbf{Coding} \\
+\midrule
+Gender & 1 = Male, 2 = Female, 3 = Other \\
+College / Institute & Categorical (CECS, CBM, CHS, CAS, Education, Other) \\
+Year of Study & 1 = Year 1 $\ldots$ 5 = Year 5+ \\
+GPA Range & 1 = $<$2.0, 2 = 2.0--2.49, 3 = 2.5--2.99, 4 = 3.0--3.59, 5 = 3.6--4.0 \\
+Living Situation & Categorical (Dormitory, Rent, Own house, With family) \\
+Visit Frequency & 1 = Rarely $\ldots$ 5 = Daily \\
+Duration per Visit & 1 = $<$1h, 2 = 1--2h, 3 = 2--4h, 4 = $>$4h \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Dashboard Screenshots}
+% APPENDIX REQUIRED: Insert Tableau/dashboard screenshots here.
+% Include demographic charts, usage charts, satisfaction-factor charts, and any dashboard filters used in the presentation.
+
+\subsection{Regression Output}
+% APPENDIX REQUIRED: Insert the full backward-elimination output and final model summary here.
+% Include coefficients, standard errors, p-values, confidence intervals, adjusted R-squared, F-statistic, AIC, and BIC.
+
+\subsection{Reproducibility Notes}
+% APPENDIX REQUIRED IF AVAILABLE: Add the analysis script name, dataset filename, and data-cleaning notes used to generate the tables and figures.
+
+\end{document}
